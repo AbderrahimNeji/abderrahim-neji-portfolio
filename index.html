@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06080F">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Abderrahim Neji — Software &amp; Data Engineering student focused on AI/ML systems. Retrieval assistants, ML pipelines, and APIs that connect models to applications.">
+  <meta name="description" content="Abderrahim Neji — Software &amp; Data Engineering student focused on AI/ML systems. Supervised multi-agent systems, RAG assistants, on-device computer vision (TariqMap), and APIs that connect models to applications.">
   <meta property="og:title" content="Abderrahim Neji — Software &amp; Data Engineering | AI/ML Engineer">
   <meta property="og:description" content="Software &amp; Data Engineering student focused on AI/ML systems — RAG, MLOps, and backend applications.">
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -110,7 +110,7 @@
           </figure>
         </div>
         <div class="hero-body">
-          <p class="lead hero-stage">I build intelligent applications combining machine learning, computer vision, and LLM-powered systems. I connect data, models, and software — a NestJS/Gemini retrieval assistant, PyTorch training with MLflow and DVC, and APIs that take sensors or documents and return a usable result.</p>
+          <p class="lead hero-stage">I build intelligent applications combining machine learning, computer vision, and LLM-powered systems. I connect data, models, and software — a supervised multi-agent system for incident handling, an offline road-damage detector that maps defects for road authorities, and RAG assistants that answer from real documents.</p>
           <div class="actions hero-stage">
             <a class="btn btn-primary magnetic" href="#projects"><span>Explore projects</span></a>
             <a class="btn btn-ghost magnetic" href="#contact"><span>Contact</span></a>
@@ -121,6 +121,14 @@
             <a href="mailto:nejiabderrahim@gmail.com">nejiabderrahim@gmail.com</a>
           </p>
         </div>
+      </div>
+      <div class="wrap hero-stats-wrap">
+        <ul class="hero-stats hero-stage" aria-label="At a glance">
+          <li><strong>5th year</strong><span>Software &amp; Data Engineering</span></li>
+          <li><strong>3</strong><span>internships · AI &amp; data</span></li>
+          <li><strong>4</strong><span>certifications · Oracle, CompTIA, DataCamp</span></li>
+          <li><strong>8</strong><span>shipped projects · agents, RAG, vision</span></li>
+        </ul>
       </div>
     </section>
 
@@ -169,20 +177,109 @@
         <div class="section-head reveal-rise">
           <p class="eyebrow">Selected work</p>
           <h2 id="projects-title">Projects</h2>
-          <p class="section-lead">Interactive case studies of the work in my repositories. No invented metrics.</p>
+          <p class="section-lead">Case studies of the work in my repositories — what it does, how it is built, and which part was mine. No invented metrics.</p>
         </div>
 
-        <article class="project feature reveal-scale" data-tilt>
+        <article class="project feature showcase reveal-scale" data-tilt>
           <div class="project-copy">
+            <p class="project-flag">Flagship · solo project</p>
+            <p class="kicker">Multi-agent · RAG · MLOps</p>
+            <h3>AgentOps Guard</h3>
+            <p>A supervised multi-agent system for log incidents. An ML detector flags anomalous HDFS blocks, a RAG agent diagnoses them from runbooks, an action agent proposes fixes, and a deterministic supervisor decides for each action: block it, ask a human, or run it — with every step in an audit trail.</p>
+            <ul class="facts">
+              <li>Four LangGraph agents, streamed live to a Next.js operations console over Server-Sent Events</li>
+              <li>Risky actions wait in an approval queue; blocked actions can never be overridden</li>
+              <li>Prompt-injection scenario contained by the supervisor's per-agent mandates</li>
+              <li>FastAPI + SQLModel with Alembic migrations, MLflow tracking, Playwright demo, CI</li>
+            </ul>
+            <ul class="tags">
+              <li>LangGraph</li>
+              <li>scikit-learn</li>
+              <li>RAG</li>
+              <li>FastAPI</li>
+              <li>Next.js</li>
+              <li>PostgreSQL</li>
+              <li>MLflow</li>
+              <li>Docker</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-ghost btn-small" data-open="case-agentops">Open case study</button>
+              <a class="text-link" href="https://github.com/AbderrahimNeji/agentops-guard" target="_blank" rel="noopener">View repository</a>
+            </div>
+          </div>
+          <figure class="project-shot">
+            <img src="assets/agentops-live.jpg" alt="AgentOps Guard live operations console: four agents — detector, diagnostic, action and supervisor — process an HDFS incident; one action executed, one waiting for approval" width="1280" height="800" loading="lazy" decoding="async">
+            <figcaption>Live operations console — the supervisor runs <code>open_ticket</code> and sends <code>restart_service</code> to a human.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project feature reverse reveal-scale" data-tilt>
+          <div class="project-copy">
+            <p class="project-flag team">Team project · offline-first</p>
+            <p class="kicker">Computer vision · mobile · GIS</p>
+            <h3>TariqMap — road damage mapping</h3>
+            <p>A phone detects road damage on-device, works without network, syncs later to Supabase, and gives road authorities a dashboard to prioritise repairs. Detections follow the RDD2022 classes: longitudinal and transverse cracks, alligator cracking, potholes.</p>
+            <p class="ownership"><strong>My part:</strong> the authority dashboard (redesign, ministry road-network overview, technical recommendation panel), photo confirmation before detection, fail-closed handling of unknown classes and sync errors, retryable uploads, host tests and CI, and the iOS build.</p>
+            <ul class="facts">
+              <li>YOLOv8 exported to TFLite, inference on the phone with a local SQLite queue</li>
+              <li>Least-privilege Supabase: the app can only insert; public photos are cropped and blurred</li>
+              <li>Server-side PostGIS clustering groups reports within 20 m; shared priority score</li>
+            </ul>
+            <ul class="tags">
+              <li>Flutter</li>
+              <li>TFLite</li>
+              <li>YOLOv8</li>
+              <li>Supabase</li>
+              <li>PostGIS</li>
+              <li>React</li>
+              <li>Leaflet</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-ghost btn-small" data-open="case-tariqmap">Open case study</button>
+              <a class="text-link" href="https://github.com/AbderrahimNeji/TariqMap" target="_blank" rel="noopener">View repository</a>
+            </div>
+          </div>
+          <div class="diagram-panel">
+            <p class="diagram-label" id="tariq-diagram-label">Offline-first path</p>
+            <svg class="arch flow-diagram" viewBox="0 0 280 300" role="img" aria-labelledby="tariq-diagram-label">
+              <title>Phone camera, on-device TFLite detection, local SQLite queue, insert-only sync to Supabase, PostGIS clustering, authority dashboard</title>
+              <path class="flow-spine" d="M140 36 V264" fill="none" />
+              <g class="flow-node" style="--i:0"><rect x="46" y="8" width="188" height="28" rx="4"/><text x="140" y="26" text-anchor="middle">Phone camera</text></g>
+              <g class="flow-node" style="--i:1"><rect x="46" y="52" width="188" height="28" rx="4"/><text x="140" y="70" text-anchor="middle">TFLite · YOLOv8</text></g>
+              <g class="flow-node" style="--i:2"><rect x="46" y="96" width="188" height="28" rx="4"/><text x="140" y="114" text-anchor="middle">SQLite offline queue</text></g>
+              <g class="flow-node" style="--i:3"><rect x="46" y="140" width="188" height="28" rx="4"/><text x="140" y="158" text-anchor="middle">Insert-only sync</text></g>
+              <g class="flow-node" style="--i:4"><rect x="46" y="184" width="188" height="28" rx="4"/><text x="140" y="202" text-anchor="middle">Supabase · PostGIS</text></g>
+              <g class="flow-node" style="--i:5"><rect x="46" y="228" width="188" height="28" rx="4"/><text x="140" y="246" text-anchor="middle">Authority dashboard</text></g>
+              <circle class="flow-packet" r="3.5" cx="140" cy="36"/>
+            </svg>
+          </div>
+        </article>
+
+        <div class="project-pair">
+          <article class="project stacked reveal-left" data-tilt>
+            <p class="project-flag team">Team project</p>
+            <p class="kicker">Multi-agent RAG · campus</p>
+            <h3>FSB Nexus — digital campus</h3>
+            <p>An assistant for the Faculty of Sciences of Bizerte that answers from the faculty's official documents and always cites the document and page. Hybrid search (pgvector + full-text, fused with RRF) raised retrieval hit@5 from 0.50 to 0.90.</p>
+            <p class="ownership"><strong>My part:</strong> auth, profile, chat and document APIs, the courses module, Google Classroom integration and upload handling.</p>
+            <ul class="tags">
+              <li>FastAPI</li>
+              <li>pgvector</li>
+              <li>PostgreSQL</li>
+              <li>Next.js</li>
+              <li>RAG</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-ghost btn-small" data-open="case-nexus">Open case study</button>
+              <a class="text-link" href="https://github.com/AbderrahimNeji/digital_campus_platform" target="_blank" rel="noopener">View repository</a>
+            </div>
+          </article>
+
+          <article class="project stacked reveal-right" data-tilt>
+            <p class="project-flag">Internship · IT Strategix</p>
             <p class="kicker">RAG · LLM · full-stack</p>
             <h3>ZUPdeCO AI Assistant</h3>
             <p>I built a NestJS assistant API and a Next.js chat UI: documents are split and embedded, PostgreSQL stores the chunks, and retrieval feeds Google Gemini. The API can sit beside a tutoring backend as a copilot.</p>
-            <ul class="facts">
-              <li>LangChain text splitting and Gemini chat</li>
-              <li>Cosine retrieval over chunk embeddings stored as JSON in Postgres — not pgvector</li>
-              <li>Prisma models for conversations, documents, benchmarks, and evaluation jobs</li>
-              <li>Standalone Next.js UI includes chat, documents, benchmark, and settings routes</li>
-            </ul>
             <ul class="tags">
               <li>NestJS</li>
               <li>Next.js</li>
@@ -190,28 +287,13 @@
               <li>Prisma</li>
               <li>LangChain</li>
               <li>Gemini</li>
-              <li>Docker</li>
             </ul>
             <div class="project-actions">
               <button type="button" class="btn btn-ghost btn-small" data-open="case-zup">Open case study</button>
               <a class="text-link" href="https://github.com/AbderrahimNeji/Assistant_ZUPdeCO" target="_blank" rel="noopener">View repository</a>
             </div>
-          </div>
-          <div class="diagram-panel">
-            <p class="diagram-label" id="rag-diagram-label">RAG path (from the repo)</p>
-            <svg class="arch flow-diagram" viewBox="0 0 280 300" role="img" aria-labelledby="rag-diagram-label">
-              <title>Documents split and embedded, stored as Postgres JSON chunks, cosine retrieval, Gemini via NestJS, Next.js UI</title>
-              <path class="flow-spine" d="M140 36 V264" fill="none" />
-              <g class="flow-node" style="--i:0"><rect x="46" y="8" width="188" height="28" rx="4"/><text x="140" y="26" text-anchor="middle">Documents</text></g>
-              <g class="flow-node" style="--i:1"><rect x="46" y="52" width="188" height="28" rx="4"/><text x="140" y="70" text-anchor="middle">Split · embed</text></g>
-              <g class="flow-node" style="--i:2"><rect x="46" y="96" width="188" height="28" rx="4"/><text x="140" y="114" text-anchor="middle">Postgres JSON chunks</text></g>
-              <g class="flow-node" style="--i:3"><rect x="46" y="140" width="188" height="28" rx="4"/><text x="140" y="158" text-anchor="middle">Cosine retrieval</text></g>
-              <g class="flow-node" style="--i:4"><rect x="46" y="184" width="188" height="28" rx="4"/><text x="140" y="202" text-anchor="middle">Gemini · NestJS</text></g>
-              <g class="flow-node" style="--i:5"><rect x="46" y="228" width="188" height="28" rx="4"/><text x="140" y="246" text-anchor="middle">Next.js chat UI</text></g>
-              <circle class="flow-packet" r="3.5" cx="140" cy="36"/>
-            </svg>
-          </div>
-        </article>
+          </article>
+        </div>
 
         <div class="project-pair">
           <article class="project stacked reveal-left" data-tilt>
@@ -318,18 +400,18 @@
     <div class="tech-marquee" aria-hidden="true">
       <div class="marquee-row">
         <ul class="marquee-track">
-          <li>PyTorch</li><li>LangChain</li><li>Gemini</li><li>RAG</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li><li>PyTorch</li><li>LangChain</li><li>Gemini</li><li>RAG</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li>
+          <li>LangGraph</li><li>PyTorch</li><li>LangChain</li><li>RAG</li><li>FastAPI</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li><li>LangGraph</li><li>PyTorch</li><li>LangChain</li><li>RAG</li><li>FastAPI</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li>
         </ul>
         <ul class="marquee-track">
-          <li>PyTorch</li><li>LangChain</li><li>Gemini</li><li>RAG</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li><li>PyTorch</li><li>LangChain</li><li>Gemini</li><li>RAG</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li>
+          <li>LangGraph</li><li>PyTorch</li><li>LangChain</li><li>RAG</li><li>FastAPI</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li><li>LangGraph</li><li>PyTorch</li><li>LangChain</li><li>RAG</li><li>FastAPI</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li>
         </ul>
       </div>
       <div class="marquee-row reverse">
         <ul class="marquee-track">
-          <li>MLflow</li><li>DVC</li><li>YOLO</li><li>OpenCV</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li><li>MLflow</li><li>DVC</li><li>YOLO</li><li>OpenCV</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li>
+          <li>MLflow</li><li>TFLite</li><li>YOLO</li><li>PostGIS</li><li>Supabase</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li><li>MLflow</li><li>TFLite</li><li>YOLO</li><li>PostGIS</li><li>Supabase</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li>
         </ul>
         <ul class="marquee-track">
-          <li>MLflow</li><li>DVC</li><li>YOLO</li><li>OpenCV</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li><li>MLflow</li><li>DVC</li><li>YOLO</li><li>OpenCV</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li>
+          <li>MLflow</li><li>TFLite</li><li>YOLO</li><li>PostGIS</li><li>Supabase</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li><li>MLflow</li><li>TFLite</li><li>YOLO</li><li>PostGIS</li><li>Supabase</li><li>Scikit-learn</li><li>Express.js</li><li>MongoDB</li><li>GitHub Actions</li><li>Flutter</li>
         </ul>
       </div>
     </div>
@@ -353,7 +435,8 @@
               <li>PyTorch</li>
               <li>Scikit-learn</li>
               <li>Computer Vision</li>
-              <li>YOLO</li>
+              <li>YOLOv8</li>
+              <li>TFLite</li>
             </ul>
           </article>
           <article class="skill-cluster reveal-pop" style="--i:1">
@@ -364,9 +447,10 @@
             <h3>LLM</h3>
             <ul class="tags">
               <li>RAG</li>
+              <li>LangGraph agents</li>
               <li>LangChain</li>
               <li>Gemini</li>
-              <li>Document retrieval</li>
+              <li>Hybrid search</li>
             </ul>
           </article>
           <article class="skill-cluster reveal-pop" style="--i:2">
@@ -378,9 +462,10 @@
             <ul class="tags">
               <li>TypeScript</li>
               <li>Node.js</li>
+              <li>FastAPI</li>
               <li>NestJS</li>
               <li>Express.js</li>
-              <li>REST APIs</li>
+              <li>Flutter</li>
             </ul>
           </article>
           <article class="skill-cluster reveal-pop" style="--i:3">
@@ -392,8 +477,10 @@
             <ul class="tags">
               <li>PostgreSQL</li>
               <li>Prisma</li>
+              <li>pgvector</li>
+              <li>PostGIS</li>
+              <li>Supabase</li>
               <li>MongoDB</li>
-              <li>SQL</li>
             </ul>
           </article>
           <article class="skill-cluster reveal-pop wide" style="--i:4">
@@ -492,6 +579,68 @@
       <p><a href="mailto:nejiabderrahim@gmail.com">nejiabderrahim@gmail.com</a></p>
     </div>
   </footer>
+
+  <dialog id="case-agentops" class="case-dialog">
+    <div class="dialog-panel">
+      <button type="button" class="dialog-close" data-close>&times;<span class="sr-only"> Close case study</span></button>
+      <p class="kicker">Multi-agent · agentops-guard</p>
+      <h2>AgentOps Guard</h2>
+      <p>Held-out HDFS logs are replayed as a live feed. For each incident, four agents run in order and the console lights up stage by stage.</p>
+      <ol class="step-rail">
+        <li>Detect <span>Random Forest</span></li>
+        <li>Diagnose <span>RAG + LLM</span></li>
+        <li>Act <span>proposed fix</span></li>
+        <li>Supervise <span>block · ask · run</span></li>
+      </ol>
+      <img class="dialog-shot" src="assets/agentops-dashboard.jpg" alt="AgentOps Guard dashboard: throughput, supervisor outcomes, latency and LLM token usage" width="1280" height="800" loading="lazy">
+      <ul class="facts">
+        <li>Approval queue: an operator approves or rejects with a comment, attributed to the signed-in account</li>
+        <li>Incident view: diagnosis, retrieved runbooks, matching log lines, LLM calls and tokens, audit timeline</li>
+        <li>Runs offline with a runbook fallback when no LLM key is set</li>
+      </ul>
+      <a class="btn btn-primary" href="https://github.com/AbderrahimNeji/agentops-guard" target="_blank" rel="noopener">Open GitHub</a>
+    </div>
+  </dialog>
+
+  <dialog id="case-tariqmap" class="case-dialog">
+    <div class="dialog-panel">
+      <button type="button" class="dialog-close" data-close>&times;<span class="sr-only"> Close case study</span></button>
+      <p class="kicker">Computer vision · TariqMap</p>
+      <h2>TariqMap — road damage mapping</h2>
+      <p>Built for intermittent connectivity: detection, storage and the queue all live on the phone, and sync happens when the network comes back.</p>
+      <ul class="tool-cols">
+        <li><strong>Mobile</strong> Flutter app, YOLOv8 in TFLite, photo confirmation before detection, video scan modes, cancellable sync.</li>
+        <li><strong>Backend</strong> Supabase with row-level security, private originals, blurred public thumbnails, PostGIS clustering at 20 m.</li>
+        <li><strong>Authority</strong> React + Leaflet dashboard: map, priority ranking, status workflow, road-network overview, exports.</li>
+      </ul>
+      <ul class="facts">
+        <li>My part: dashboard redesign and panels, photo confirmation, fail-closed class and sync handling, tests, CI, iOS</li>
+        <li>Detection classes from RDD2022: D00, D10, D20, D40</li>
+      </ul>
+      <a class="btn btn-primary" href="https://github.com/AbderrahimNeji/TariqMap" target="_blank" rel="noopener">Open GitHub</a>
+    </div>
+  </dialog>
+
+  <dialog id="case-nexus" class="case-dialog">
+    <div class="dialog-panel">
+      <button type="button" class="dialog-close" data-close>&times;<span class="sr-only"> Close case study</span></button>
+      <p class="kicker">RAG · digital_campus_platform</p>
+      <h2>FSB Nexus — digital campus</h2>
+      <p>Students ask about scholarships, admissions or forms and get an answer grounded in the faculty's documents, with the source document and page. When the documents don't cover it, the assistant says so.</p>
+      <ul class="flow-list">
+        <li>Question</li>
+        <li>Router agent</li>
+        <li>Hybrid search</li>
+        <li>Grounded answer</li>
+      </ul>
+      <ul class="facts">
+        <li>Hybrid retrieval: pgvector + full-text fused with RRF — hit@5 0.50 → 0.90</li>
+        <li>French and Arabic interface; personal course upload and Google Classroom sync</li>
+        <li>My part: auth, profile, chat and document APIs, courses module, Classroom integration</li>
+      </ul>
+      <a class="btn btn-primary" href="https://github.com/AbderrahimNeji/digital_campus_platform" target="_blank" rel="noopener">Open GitHub</a>
+    </div>
+  </dialog>
 
   <dialog id="case-zup" class="case-dialog">
     <div class="dialog-panel">
@@ -592,6 +741,6 @@
     </div>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
